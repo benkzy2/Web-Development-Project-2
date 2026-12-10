@@ -66,17 +66,6 @@
                 android:scaleType="fitCenter"
                 android:contentDescription="Pickup QR Code" />
 
-            <!-- Order ID under QR -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Order ID: HH-001"
-                android:textColor="#68748C"
-                android:textSize="14sp"
-                android:gravity="center"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="18dp" />
-
             <!-- Dashed Divider -->
             <View
                 android:layout_width="match_parent"
