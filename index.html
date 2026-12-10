@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Discover thoughtful, handcrafted gifts from Sarawak's artisan communities.">
+  <title>BorneoKraf — Made by hand, rooted in Sarawak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="index.html" data-focus-main>Skip to products</a>
+  <div class="announcement"><div class="announcement-content"><span>A little piece of Sarawak, made with care</span><span class="announcement-symbol" aria-hidden="true">✳</span><span>Free delivery over RM250</span></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <a class="brand" href="index.html" data-view-target="home" aria-label="BorneoKraf home"><span class="brand-mark" aria-hidden="true">B<span>·</span></span><span class="brand-name">Borneo<span>Kraf</span></span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html" data-view-target="home" data-page-link="home">Home</a>
+        <a class="nav-link" href="index.html" data-view-target="shop" data-page-link="shop">Shop all</a>
+        <a class="nav-link" href="index.html" data-view-target="category" data-category-link="Textiles">Textiles</a>
+        <a class="nav-link" href="index.html" data-view-target="category" data-category-link="Weaving">Weaving</a>
+        <a class="nav-link" href="index.html" data-view-target="category" data-category-link="Beadwork">Beadwork</a>
+        <a class="nav-link" href="index.html" data-view-target="story" data-page-link="story">Our story</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-note" href="index.html" data-view-target="shop">Crafted in Sarawak <span aria-hidden="true">↗</span></a>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">🌙</span></button>
+        <button class="icon-button bag-button" id="bag-button" type="button" aria-label="Open your bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-count" id="bag-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="app-view home-view" data-view="home" aria-labelledby="hero-title">
+      <div class="hero" id="top">
+        <div class="hero-image" role="img" aria-label="Colourful handwoven Sarawak textiles and baskets"></div>
+        <div class="hero-content"><p class="eyebrow"><span class="eyebrow-line"></span> THE HANDMADE COLLECTION · SARAWAK</p><h1 id="hero-title">Tradition,<br><em>woven into</em><br>everyday.</h1><p class="hero-copy">Meaningful pieces, made slowly by the hands and stories of Sarawak.</p><a class="button button-light" href="index.html" data-view-target="shop">Explore the collection <span aria-hidden="true">↘</span></a></div>
+        <div class="hero-caption"><span>01 / 03</span><span>Handmade in Borneo</span></div><span class="hero-stamp" aria-hidden="true">ROOTED<br>IN SARAWAK<br><b>✳</b></span>
+      </div>
+      <section class="values-strip" aria-label="Our promise"><p><span>✳</span> Made by local hands</p><i></i><p><span>✳</span> Naturally thoughtful</p><i></i><p><span>✳</span> Pieces with a story</p></section>
+      <section class="featured-section section-wrap"><div class="featured-heading"><div><p class="eyebrow eyebrow-dark">A FEW GOOD FINDS</p><h2>Crafted with <em>care.</em></h2></div><a class="story-link" href="index.html" data-view-target="shop">Shop all crafts <span aria-hidden="true">→</span></a></div><div class="product-grid featured-grid" id="featured-grid"></div></section>
+    </section>
+
+    <section class="app-view shop-view" id="shop-view" data-view="shop" aria-labelledby="shop-title" hidden>
+      <section class="shop-section section-wrap">
+        <div class="section-heading"><div><p class="eyebrow eyebrow-dark" id="shop-kicker">THE BorneoKraf EDIT</p><h1 id="shop-title">Find something <em>meaningful.</em></h1></div><p class="section-intro" id="shop-intro">Woven, carved and crafted with care.<br>Every piece has a place to call home.</p></div>
+        <div class="shop-tools"><form class="search-form" id="search-form" role="search"><label class="visually-hidden" for="search-input">Search crafts</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search-input" type="search" placeholder="Search crafts, makers, materials..." autocomplete="off"><button type="submit" aria-label="Search">Search</button></form><label class="sort-control" for="sort-select"><span>Sort by</span><select id="sort-select"><option value="featured">Featured</option><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label></div>
+        <div class="catalog-layout"><aside class="filters" aria-label="Product filters"><div class="filter-title"><h2>Filters</h2><button id="clear-filters" type="button" class="text-button">Clear all</button></div>
+          <fieldset class="filter-group category-filter"><legend>Category</legend><div class="category-options" id="category-options"><label class="check-row"><input type="checkbox" value="Textiles"><span>Textiles</span><small data-category-count="Textiles"></small></label><label class="check-row"><input type="checkbox" value="Weaving"><span>Weaving</span><small data-category-count="Weaving"></small></label><label class="check-row"><input type="checkbox" value="Beadwork"><span>Beadwork</span><small data-category-count="Beadwork"></small></label><label class="check-row"><input type="checkbox" value="Woodcraft"><span>Woodcraft</span><small data-category-count="Woodcraft"></small></label><label class="check-row"><input type="checkbox" value="Pottery"><span>Pottery</span><small data-category-count="Pottery"></small></label><label class="check-row"><input type="checkbox" value="Souvenirs"><span>Souvenirs</span><small data-category-count="Souvenirs"></small></label></div></fieldset>
+          <fieldset class="filter-group price-filter"><legend>Price range</legend><p class="price-hint">Find a piece within your budget.</p><div class="price-inputs"><label><span>Min RM</span><input id="price-min" type="number" min="0" step="1" placeholder="0" inputmode="decimal"></label><span class="price-dash">—</span><label><span>Max RM</span><input id="price-max" type="number" min="0" step="1" placeholder="Any" inputmode="decimal"></label></div><input class="price-range" id="price-range" type="range" min="0" max="600" step="10" value="600" aria-label="Maximum price"><div class="range-ends"><span>RM0</span><span id="range-max-label">RM600+</span></div></fieldset>
+          <div class="filter-note"><span aria-hidden="true">✳</span><p>Every purchase supports the hands and heritage behind each piece.</p></div></aside>
+          <div class="product-area"><div class="results-bar"><p id="results-count" aria-live="polite">Finding handmade pieces...</p><div class="active-filters" id="active-filters"></div></div><div class="product-grid" id="product-grid" aria-live="polite" aria-busy="true"></div><div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><h2>No pieces found just yet</h2><p>Try another search or clear a filter to see more handmade finds.</p><button class="button button-dark" id="empty-clear" type="button">Clear filters</button></div><nav class="pagination" id="pagination" aria-label="Product pages"></nav><p class="catalog-footnote" id="catalog-footnote">A small collection, made with a big heart. <span>✳</span></p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="app-view product-page section-wrap" id="product-view" data-view="product" aria-labelledby="product-page-title" hidden><button class="back-link" type="button" data-view-target="shop">← Back to Shop</button><div id="product-page-content"></div></section>
+
+    <section class="app-view cart-page shop-section section-wrap" id="cart-view" data-view="cart" aria-labelledby="cart-title" hidden><div class="section-heading"><div><p class="eyebrow eyebrow-dark">YOUR GOOD FINDS</p><h1 id="cart-title">Your shopping <em>bag.</em></h1></div><a class="story-link" href="index.html" data-view-target="shop">Continue shopping <span aria-hidden="true">→</span></a></div><div class="cart-page-empty" id="cart-page-empty"><span aria-hidden="true">✳</span><h2>Your bag is waiting for a little something.</h2><a class="button button-dark" href="index.html" data-view-target="shop">Explore the collection</a></div><div class="cart-page-items" id="cart-page-items"></div><div class="cart-page-summary" id="cart-page-summary" hidden><p><span id="cart-page-count">0 items</span><strong id="cart-page-subtotal">RM0.00</strong></p><span>Delivery calculated at checkout.</span><button class="button button-dark" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button><small>Demo storefront · checkout is not connected yet</small></div></section>
+
+    <section class="app-view story-view" id="story-view" data-view="story" aria-labelledby="story-title" hidden><section class="story-section"><div class="story-image" role="img" aria-label="Sarawak handmade craft collection"></div><div class="story-copy"><p class="eyebrow">BEHIND EVERY PIECE</p><h1 id="story-title">Made slowly.<br><em>Meant to stay.</em></h1><p>BorneoKraf brings thoughtful Sarawak craft a little closer to home. We celebrate the hands, materials and knowledge behind every woven, carved and crafted piece.</p><p>From the bold geometry of Iban Pua Kumbu to intricate beadwork and natural-fibre weaving, these traditions are carried forward by the people who make them. Every piece holds a story of place, patience and skill.</p><a class="story-link" href="index.html" data-view-target="shop">Shop with a story <span aria-hidden="true">→</span></a></div></section><section class="newsletter section-wrap"><div><p class="eyebrow eyebrow-dark">NOTES FROM BORNEO</p><h2>A little craft, <em>in your inbox.</em></h2><p>New finds, maker stories and thoughtful things to keep.</p></div><form id="newsletter-form" class="newsletter-form"><label class="visually-hidden" for="newsletter-email">Email address</label><input id="newsletter-email" type="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe to newsletter">Join us <span aria-hidden="true">→</span></button></form><p class="newsletter-message" id="newsletter-message" aria-live="polite"></p></section></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html" data-view-target="home"><span class="brand-mark" aria-hidden="true">B<span>·</span></span><span class="brand-name">Borneo<span>Kraf</span></span></a><p>Made by hand, rooted in Sarawak.</p><span>© <span id="year"></span> BorneoKraf</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
