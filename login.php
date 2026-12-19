@@ -1,11 +1,13 @@
 <?php
-// login.php - User login with session authentication and password verification
+// login.php - Sign-In with Session Auth & Role Routing
+
 session_start();
 require_once 'db.php';
 
 $errors = [];
 $emailValue = '';
 
+// Validate Credentials, Active Status & Route by Role
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $emailValue = strtolower(trim($_POST['email'] ?? ''));
     $password   = $_POST['password'] ?? '';
@@ -18,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
+        // Search user record via prepared statement
         $stmt = $pdo->prepare('
             SELECT user_id, role_id, full_name, email, password_hash, account_status
             FROM users
@@ -27,23 +30,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute(['email' => $emailValue]);
         $user = $stmt->fetch();
 
+        // Verify password hash and active account status
         if (!$user || !password_verify($password, $user['password_hash'])) {
             $errors[] = 'Invalid email or password.';
         } elseif ($user['account_status'] !== 'active') {
             $errors[] = 'Your account is not active. Please contact support.';
         } else {
+            // Session: Regenerate session ID to prevent session fixation
             session_regenerate_id(true);
             $_SESSION['user_id']   = (int) $user['user_id'];
             $_SESSION['role_id']   = (int) $user['role_id'];
             $_SESSION['full_name'] = $user['full_name'];
             $_SESSION['email']     = $user['email'];
 
-            header('Location: profile.php');
+            // Routing: Admin (role_id = 2) -> admin_dashboard.php; Member -> index.html
+            if ((int) $user['role_id'] === 2) {
+                header('Location: admin_dashboard.php');
+            } else {
+                header('Location: index.html');
+            }
             exit;
         }
     }
 }
 
+// HTML-escape output safely
 function e(string $str): string {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
@@ -53,99 +64,61 @@ function e(string $str): string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log In - BorneoKraf</title>
-
-    <link rel="stylesheet" href="style.css">
-    <style>
-      .auth-wrap {
-        max-width: 520px;
-        margin: 48px auto;
-        padding: 32px;
-        background: var(--paper);
-        border: 1px solid var(--line);
-      }
-      .auth-wrap h1 {
-        font: 500 34px/1.15 var(--serif);
-        margin: 0 0 20px;
-      }
-      .auth-field {
-        margin-bottom: 16px;
-      }
-      .auth-field label {
-        display: block;
-        font-size: 13px;
-        font-weight: 600;
-        margin-bottom: 6px;
-      }
-      .auth-field input {
-        width: 100%;
-        height: 42px;
-        padding: 0 12px;
-        border: 1px solid var(--line);
-        background: var(--cream);
-        color: var(--ink);
-      }
-      .auth-error-msg {
-        color: var(--rust);
-        font-size: 12px;
-        margin-top: 5px;
-        min-height: 16px;
-      }
-      .auth-alert-error {
-        background: #fdf2ee;
-        border-left: 3px solid var(--rust);
-        padding: 12px 14px;
-        margin-bottom: 18px;
-        color: var(--ink);
-        font-size: 13px;
-      }
-      .auth-links {
-        margin-top: 18px;
-        font-size: 13px;
-      }
-      .auth-links a {
-        color: var(--green-dark);
-        font-weight: 600;
-        text-decoration: underline;
-      }
-    </style>
+    <title>Log In — BorneoKraf</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="auth-wrap">
-        <h1>Member Log In</h1>
+    <div class="signin-wrap">
+        <section class="signin-intro">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">B</span>
+                <span class="brand-name">Borneo<span>Kraf</span></span>
+            </a>
 
-        <?php if (!empty($errors)): ?>
-            <div class="auth-alert-error">
-                <ul style="margin: 0; padding-left: 18px;">
-                    <?php foreach ($errors as $error): ?>
-                        <li><?= e($error) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        <?php endif; ?>
+            <h1>Borneo <em>Kraf</em></h1>
+            <p>Sign in to access your member account, profile, or the storefront admin dashboard.</p>
+            <a class="button button-light" href="index.html">Back to Storefront</a>
+        </section>
 
-        <form method="POST" action="login.php" novalidate>
-            <div class="auth-field">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" maxlength="100" required
-                       value="<?= e($emailValue) ?>" placeholder="aminah@example.com">
-            </div>
+        <main class="signin-card">
+            <h2>Member Log In</h2>
 
-            <div class="auth-field">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" maxlength="64" required>
-            </div>
+            <?php if (!empty($errors)): ?>
+                <div class="signin-alert">
+                    <ul style="margin:0;padding-left:18px;">
+                        <?php foreach ($errors as $error): ?>
+                            <li><?= e($error) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
 
-            <button type="submit" class="button button-dark">Log In</button>
-        </form>
+            <form method="POST" action="login.php" novalidate>
+                <div class="signin-field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" maxlength="100" required
+                           value="<?= e($emailValue) ?>" placeholder="aminah@example.com">
+                </div>
 
-        <p class="auth-links">
-            Don't have an account? <a href="register.php">Create one here</a> ·
-            <a href="index.html">Back to Storefront</a>
-        </p>
+                <div class="signin-field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" maxlength="64" required>
+                </div>
+
+                <button type="submit" class="button button-dark signin-submit">
+                    <span>Log In</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+            </form>
+
+            <p class="signin-meta">
+                Don't have an account? <a href="register.php">Create one here</a>
+            </p>
+        </main>
     </div>
 
     <script>
+    // Check email format and password
     document.addEventListener('DOMContentLoaded', () => {
       const form = document.querySelector('form[action="login.php"]');
       if (!form) return;
@@ -156,7 +129,7 @@ function e(string $str): string {
       [email, password].forEach((el) => {
         if (!el) return;
         const msg = document.createElement('div');
-        msg.className = 'auth-error-msg';
+        msg.className = 'signin-error';
         msg.id = `${el.id}_error`;
         el.insertAdjacentElement('afterend', msg);
       });
