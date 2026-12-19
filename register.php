@@ -30,13 +30,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password                   = $_POST['password'] ?? '';
     $confirmPassword            = $_POST['confirm_password'] ?? '';
 
-    // 1. Full name: 3-100 chars; letters, spaces, and '.@/ only
+    // 1. Full name: 3-100 chars; letters, spaces, and ' - . @ / only
     if ($values['full_name'] === '') {
         $errors[] = 'Full name is required.';
     } elseif (mb_strlen($values['full_name']) < 3 || mb_strlen($values['full_name']) > 100) {
         $errors[] = 'Full name must be between 3 and 100 characters.';
-    } elseif (!preg_match("/^[A-Za-z\s'.@\/]+$/u", $values['full_name'])) {
-        $errors[] = "Full name can only contain letters, spaces, and '.@/ characters.";
+    } elseif (!preg_match("/^[A-Za-z\s'.@\/-]+$/u", $values['full_name'])) {
+        $errors[] = "Full name can only contain letters, spaces, and ' - . @ / characters.";
     }
 
     // 2. Email: valid format, max 100 chars, stored in lowercase, unique
@@ -93,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Insert new member
+    // Insert new member with hashed password
     if (empty($errors)) {
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
@@ -137,7 +137,7 @@ function e(string $str): string {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - BorneoKraf</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
       .auth-wrap {
         max-width: 520px;
@@ -305,7 +305,7 @@ function e(string $str): string {
         if (el === fullName) {
           const v = el.value.trim();
           if (v.length < 3 || v.length > 100) return setError(el, 'Full name must be 3–100 characters.');
-          if (!/^[A-Za-z\s'.@/]+$/.test(v)) return setError(el, "Only letters, spaces, and '.@/ are allowed.");
+          if (!/^[A-Za-z\s'.@/-]+$/.test(v)) return setError(el, "Only letters, spaces, and ' - . @ / are allowed.");
           return setError(el, '');
         }
 
