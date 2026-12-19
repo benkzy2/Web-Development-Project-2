@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 11, 2026 at 08:08 AM
+-- Generation Time: Dec 17, 2026 at 05:53 PM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- PHP Version: 8.1.25
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -65,7 +65,7 @@ CREATE TABLE `cart_items` (
   `product_id` int(11) NOT NULL,
   `quantity` int(11) NOT NULL,
   `added_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -109,7 +109,7 @@ CREATE TABLE `orders` (
   `order_status` enum('pending_payment','confirmed','processing','completed','cancelled','failed') NOT NULL DEFAULT 'pending_payment',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -125,7 +125,7 @@ CREATE TABLE `order_items` (
   `unit_price` decimal(10,2) NOT NULL,
   `quantity` int(11) NOT NULL,
   `line_total` decimal(10,2) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -144,7 +144,7 @@ CREATE TABLE `products` (
   `availability` enum('available','unavailable') NOT NULL DEFAULT 'available',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `products`
@@ -233,11 +233,12 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `role_id`, `full_name`, `email`, `contact_number`, `delivery_address`, `password_hash`, `account_status`, `created_at`, `updated_at`) VALUES
-(1, 1, 'Aminah Binti Ali', 'aminah@gmail.com', '0128765432', 'Lot 12, Jalan Muara Tuang, 94300 Kota Samarahan, Sarawak', '123456789', 'active', '2026-12-11 07:05:02', '2026-12-11 07:06:43'),
-(2, 1, 'Daniel Anak James', 'daniel@gmail.com', '0134567890', 'Kampung Buntal, 93050 Kuching, Sarawak', '234567891', 'active', '2026-12-11 07:06:18', '2026-12-11 07:06:52'),
-(3, 1, 'Sarah Binti Abdullah', 'sarah@gmail.com', '0145678901', 'Jalan Datuk Ajibah Abol, 93400 Kuching, Sarawak', '345678912', 'active', '2026-12-11 07:06:18', '2026-12-11 07:06:59'),
-(4, 2, 'BorneoKraf Administrator', 'admin@borneokraf.com', '0167890123', 'Universiti Malaysia Sarawak, 94300 Kota Samarahan, Sarawak', '456789123', 'active', '2026-12-11 07:06:18', '2026-12-11 07:07:08'),
-(5, 3, 'Michael Anak Robert', 'michael@gmail.com', '0178901234', 'Jalan Matang, 93050 Kuching, Sarawak', '567891234', 'active', '2026-12-11 07:06:18', '2026-12-11 07:07:19');
+(1, 1, 'Aminah Binti Ali', 'aminah@gmail.com', '0128765432', 'Lot 12, Jalan Muara Tuang, 94300 Kota Samarahan, Sarawak', '$2y$10$AIAn9.evGuNzA0lvy/kE5.9kU3PeqGqFynkoxtsyjsSjTk55ezpsa', 'active', '2026-12-11 07:05:02', '2026-12-17 16:42:29'),
+(2, 1, 'Daniel Anak James', 'daniel@gmail.com', '0134567890', 'Kampung Buntal, 93050 Kuching, Sarawak', '$2y$10$pGUd9ewuf1bib5YZXS3OFOAR.xa.jcfL3wWvmeoHmA7U7n8hdAQsm', 'active', '2026-12-11 07:06:18', '2026-12-17 16:42:30'),
+(3, 1, 'Sarah Binti Abdullah', 'sarah@gmail.com', '0145678901', 'Jalan Datuk Ajibah Abol, 93400 Kuching, Sarawak', '$2y$10$Py81CsNNy3kRjtMwzhA5/e9WADUvXaFS1q31yc1qwQObaK5V9k1e2', 'active', '2026-12-11 07:06:18', '2026-12-17 16:42:30'),
+(4, 2, 'BorneoKraf Administrator', 'admin@borneokraf.com', '0167890123', 'Universiti Malaysia Sarawak, 94300 Kota Samarahan, Sarawak', '$2y$10$U4OL0p2sfDD2r3f0X5zvR.VMkIEwflCqcQub990AaGjA/e/t.PPai', 'active', '2026-12-11 07:06:18', '2026-12-17 16:14:19'),
+(5, 3, 'Michael Anak Robert', 'michael@gmail.com', '0178901234', 'Jalan Matang, 93050 Kuching, Sarawak', '$2y$10$nx62wlCpvdbvetWNb4jqOOJjdKH0T69AoGaL86CLlMg67cb2sCltK', 'active', '2026-12-11 07:06:18', '2026-12-17 16:42:30'),
+(6, 1, 'Felicia', 'felicia@gmail.com', '0111111111', 'sarawak 98000', '$2y$10$.9DJ5bijs5V0rrOr4DpywutU2Bnp/OCiZzboHSOzehOSymV3Hxb3m', 'active', '2026-12-17 16:24:47', '2026-12-17 16:24:47');
 
 --
 -- Indexes for dumped tables
@@ -365,7 +366,7 @@ ALTER TABLE `order_items`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -383,7 +384,7 @@ ALTER TABLE `transactions`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Constraints for dumped tables
