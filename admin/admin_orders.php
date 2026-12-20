@@ -157,7 +157,7 @@ if (!empty($orders)) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orders &amp; Transactions — BorneoKraf Admin</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
   <!-- // Top Banner -->
@@ -182,7 +182,7 @@ if (!empty($orders)) {
         <a class="nav-link" href="admin_products.php">Products &amp; Stock</a>
         <a class="nav-link active" href="admin_orders.php">Orders</a>
         <a class="nav-link" href="admin_users.php">Members</a>
-        <a class="nav-link" href="logout.php">Log Out</a>
+        <a class="nav-link" href="../logout.php">Log Out</a>
       </nav>
 
       <div class="header-actions">
