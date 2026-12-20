@@ -498,21 +498,7 @@
       return;
     }
 
-    if (!isAuthenticatedSession()) {
-      document.dispatchEvent(new CustomEvent('borneokraf:require-auth', { detail: { next: CHECKOUT_PAGE_URL, ...payload } }));
-      if (await routeExists(LOGIN_PAGE_URL)) {
-        window.location.href = `${LOGIN_PAGE_URL}?redirect=${encodeURIComponent(CHECKOUT_PAGE_URL)}`;
-      } else {
-        showToast('Please sign in to continue to checkout.');
-      }
-      return;
-    }
-
-    if (await routeExists(CHECKOUT_PAGE_URL)) {
-      window.location.href = CHECKOUT_PAGE_URL;
-    } else {
-      showToast('Checkout is not available yet.');
-    }
+    window.location.href = CHECKOUT_PAGE_URL; // checkout.php redirects public users to login
   }
 
   function openProductDetail(id) {

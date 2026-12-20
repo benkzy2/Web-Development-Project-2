@@ -51,7 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ((int) $user['role_id'] === 2) {
                 header('Location: admin/admin_dashboard.php');
             } else {
-                header('Location: index.html');
+                $next = $_POST['redirect'] ?? '';
+header('Location: ' . (in_array($next, ['checkout.php', 'order_history.php'], true) ? $next : 'index.html'));
             }
             exit;
         }
@@ -99,6 +100,7 @@ function e(string $str): string {
 
             <form method="POST" action="login.php" novalidate>
                 <?php csrf_field(); ?>
+                <input type="hidden" name="redirect" value="<?= e($_GET['redirect'] ?? $_POST['redirect'] ?? '') ?>">
                 <div class="signin-field">
                     <label for="email">Email Address</label>
                     <input type="email" id="email" name="email" maxlength="100" required
