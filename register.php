@@ -1,6 +1,6 @@
 <?php
 // register.php - User registration with server-side validation and password hashing
-session_start();
+require_once 'security.php';
 require_once 'db.php';
 
 $malaysianStates = [
@@ -29,6 +29,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $values['state']            = trim($_POST['state'] ?? '');
     $password                   = $_POST['password'] ?? '';
     $confirmPassword            = $_POST['confirm_password'] ?? '';
+
+    if (!csrf_ok()) {
+        $errors[] = 'Your session has expired. Please refresh the page and try again.';
+    }
 
     // 1. Full name: 3-100 chars; letters, spaces, and ' - . @ / only
     if ($values['full_name'] === '') {
@@ -68,6 +72,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Delivery address must be between 10 and 200 characters.';
     } elseif (!preg_match('/\b\d{5}\b/', $fullAddress)) {
         $errors[] = 'Delivery address must include a 5-digit postcode.';
+    } elseif (!preg_match('/\b\d{5}[\s,]+[A-Za-z]/', $values['delivery_address'])) {
+        $errors[] = 'Delivery address must include the city after the postcode (e.g. 94300 Kota Samarahan).';
     }
 
     // 5. Password: 10-64 chars, uppercase, lowercase, number, special char + matching confirmation
@@ -222,6 +228,7 @@ function e(string $str): string {
         <?php endif; ?>
 
         <form method="POST" action="register.php" novalidate>
+          <?php csrf_field(); ?>
             <div class="auth-field">
                 <label for="full_name">Full Name</label>
                 <input type="text" id="full_name" name="full_name" maxlength="100" required
@@ -336,6 +343,9 @@ function e(string $str): string {
           }
           if (!/\b\d{5}\b/.test(combined)) {
             return setError(el, 'Include a 5-digit postcode.');
+          }
+          if (!/\b\d{5}[\s,]+[A-Za-z]/.test(street)) {
+            return setError(el, 'Add the city after the postcode (e.g. 94300 Kota Samarahan).');
           }
           return setError(el, '');
         }
