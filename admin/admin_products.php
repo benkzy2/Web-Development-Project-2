@@ -92,7 +92,7 @@ function handle_product_image_upload(string $fieldName, array &$errors, ?string 
 
     // Generate unique safe filename under uploads/products
     $targetExt = $ext === 'jpeg' ? 'jpg' : $ext;
-    $uploadDir = __DIR__ . '/uploads/products';
+    $uploadDir = __DIR__ . '/../uploads/products';
     if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
         $errors[] = 'Unable to create product upload directory on server.';
         return $fallbackPath;
@@ -410,7 +410,7 @@ $recentAudits = $auditStmt->fetchAll();
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Products &amp; Stock — BorneoKraf Admin</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
   <!-- // Top Banner -->
@@ -435,7 +435,7 @@ $recentAudits = $auditStmt->fetchAll();
         <a class="nav-link active" href="admin_products.php">Products &amp; Stock</a>
         <a class="nav-link" href="admin_orders.php">Orders</a>
         <a class="nav-link" href="admin_users.php">Members</a>
-        <a class="nav-link" href="logout.php">Log Out</a>
+        <a class="nav-link" href="../logout.php">Log Out</a>
       </nav>
 
       <div class="header-actions">
@@ -674,5 +674,24 @@ $recentAudits = $auditStmt->fetchAll();
     <p>Handcrafted heritage from Borneo, curated for everyday living.</p>
     <span>BorneoKraf Admin Products</span>
   </footer>
+<script>
+var imageInputs = document.querySelectorAll('input[name="product_image"]');
+for (var i = 0; i < imageInputs.length; i++) {
+  imageInputs[i].addEventListener('change', checkImage);
+}
+
+function checkImage() {
+  var file = this.files[0];
+  if (!file) {
+    return;
+  }
+  var allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  var maxSize = 2 * 1024 * 1024;
+  if (allowedTypes.indexOf(file.type) == -1 || file.size > maxSize) {
+    alert('Image must be JPG, PNG or WebP and no bigger than 2 MB.');
+    this.value = '';
+  }
+}
+</script>
 </body>
 </html>
