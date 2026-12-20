@@ -1,6 +1,6 @@
 <?php
 // profile.php - View and update logged-in member profile
-session_start();
+require_once __DIR__ . '/security.php';
 require_once 'db.php';
 
 // Protect page: only logged-in users can view or edit a profile
@@ -64,6 +64,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $values['delivery_address'] = trim($_POST['delivery_address'] ?? '');
     $values['state']            = trim($_POST['state'] ?? '');
 
+    if (!csrf_ok()) {
+        $errors[] = 'Your session has expired. Please refresh the page and try again.';
+    }
+
     // 1. Full name: 3-100 chars; letters, spaces, and '.@/ only
     if ($values['full_name'] === '') {
         $errors[] = 'Full name is required.';
@@ -102,6 +106,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Delivery address must be between 10 and 200 characters.';
     } elseif (!preg_match('/\b\d{5}\b/', $fullAddress)) {
         $errors[] = 'Delivery address must include a 5-digit postcode.';
+    } elseif (!preg_match('/\b\d{5}[\s,]+[A-Za-z]/', $values['delivery_address'])) {
+        $errors[] = 'Delivery address must include the city after the postcode (e.g. 94300 Kota Samarahan).';
     }
 
     // Check email uniqueness excluding the logged-in user
@@ -245,6 +251,7 @@ function e(string $str): string {
         <?php endif; ?>
 
         <form method="POST" action="profile.php" novalidate>
+          <?php csrf_field(); ?>
             <div class="auth-field">
                 <label for="full_name">Full Name</label>
                 <input type="text" id="full_name" name="full_name" maxlength="100" required
@@ -340,6 +347,9 @@ function e(string $str): string {
           }
           if (!/\b\d{5}\b/.test(combined)) {
             return setError(el, 'Include a 5-digit postcode.');
+          }
+          if (!/\b\d{5}[\s,]+[A-Za-z]/.test(street)) {
+            return setError(el, 'Add the city after the postcode (e.g. 94300 Kota Samarahan).');
           }
           return setError(el, '');
         }
