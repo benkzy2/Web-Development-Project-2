@@ -1,6 +1,6 @@
 <?php
 // logout.php - Safely destroy user session and redirect to login
-session_start();
+require_once __DIR__ . '/security.php';
 
 $_SESSION = [];
 
