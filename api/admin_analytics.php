@@ -4,7 +4,7 @@
 
 
 // Guard: Enforce active Admin session and load $pdo
-require_once __DIR__ . '/../admin_guard.php';
+require_once __DIR__ . '/../admin/admin_guard.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
