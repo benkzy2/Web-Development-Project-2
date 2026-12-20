@@ -2,9 +2,7 @@
 
 // admin_guard.php - Session Check
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/../security.php';
 
 require_once __DIR__ . '/db.php';
 
@@ -30,7 +28,7 @@ function admin_reject(int $statusCode, string $message): never
     }
 
     if ($statusCode === 401) {
-        header('Location: login.php');
+        header('Location: ../login.php');
         exit;
     }
 
