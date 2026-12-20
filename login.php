@@ -1,7 +1,7 @@
 <?php
 // login.php - Sign-In with Session Auth & Role Routing
 
-session_start();
+require_once 'security.php';
 require_once 'db.php';
 
 $errors = [];
@@ -11,6 +11,10 @@ $emailValue = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $emailValue = strtolower(trim($_POST['email'] ?? ''));
     $password   = $_POST['password'] ?? '';
+
+    if (!csrf_ok()) {
+        $errors[] = 'Your session has expired. Please refresh the page and try again.';
+    }
 
     if ($emailValue === '' || !filter_var($emailValue, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Please enter a valid email address.';
@@ -45,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Routing: Admin (role_id = 2) -> admin_dashboard.php; Member -> index.html
             if ((int) $user['role_id'] === 2) {
-                header('Location: admin_dashboard.php');
+                header('Location: admin/admin_dashboard.php');
             } else {
                 header('Location: index.html');
             }
@@ -94,6 +98,7 @@ function e(string $str): string {
             <?php endif; ?>
 
             <form method="POST" action="login.php" novalidate>
+                <?php csrf_field(); ?>
                 <div class="signin-field">
                     <label for="email">Email Address</label>
                     <input type="email" id="email" name="email" maxlength="100" required
