@@ -18,7 +18,7 @@ $categories = $pdo->query('
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin Dashboard — BorneoKraf</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@ $categories = $pdo->query('
         <a class="nav-link" href="admin_products.php">Products &amp; Stock</a>
         <a class="nav-link" href="admin_orders.php">Orders</a>
         <a class="nav-link" href="admin_users.php">Members</a>
-        <a class="nav-link" href="logout.php">Log Out</a>
+        <a class="nav-link" href="../logout.php">Log Out</a>
       </nav>
 
       <div class="header-actions">
@@ -279,7 +279,7 @@ $categories = $pdo->query('
 
         try {
           const qs = params.toString();
-          const response = await fetch('api/admin_analytics.php' + (qs ? '?' + qs : ''), {
+          const response = await fetch('../api/admin_analytics.php' + (qs ? '?' + qs : ''), {
             headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
           });
           const data = await response.json();
