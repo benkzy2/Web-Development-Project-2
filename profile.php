@@ -1,7 +1,7 @@
 <?php
 // profile.php - View and update logged-in member profile
 require_once __DIR__ . '/security.php';
-require_once 'db.php';
+require_once 'admin/db.php';
 
 // Protect page: only logged-in users can view or edit a profile
 if (empty($_SESSION['user_id'])) {
