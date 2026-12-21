@@ -2,7 +2,7 @@
 // api/checkout_preview.php - JSON endpoint used by checkout.php (Fetch/AJAX).
 // Receives the browser cart, prices it from the database and returns the order summary.
 require_once __DIR__ . '/../security.php';
-require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../admin/db.php';
 require_once __DIR__ . '/../checkout_lib.php';
 
 header('Content-Type: application/json; charset=utf-8');
