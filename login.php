@@ -2,7 +2,7 @@
 // login.php - Sign-In with Session Auth & Role Routing
 
 require_once 'security.php';
-require_once 'db.php';
+require_once 'admin/db.php';
 
 $errors = [];
 $emailValue = '';
