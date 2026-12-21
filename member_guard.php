@@ -1,7 +1,7 @@
 <?php
 // member_guard.php - only logged-in, active CUSTOMER accounts may use checkout pages.
 require_once __DIR__ . '/security.php';
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/admin/db.php';
 require_once __DIR__ . '/checkout_lib.php';
 
 function require_member(PDO $pdo, string $returnTo = 'checkout.php'): array {
