@@ -1,7 +1,7 @@
 <?php
 // api/products.php - STAND-IN product feed so the storefront cart uses real database product IDs.
 // Only use this if Khairunnisa/Wayu have not pushed their own api/products.php.
-require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../admin/db.php';
 header('Content-Type: application/json; charset=utf-8');
 
 $rows = $pdo->query("
