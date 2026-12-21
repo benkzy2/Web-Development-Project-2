@@ -1,7 +1,7 @@
 <?php
 // register.php - User registration with server-side validation and password hashing
 require_once 'security.php';
-require_once 'db.php';
+require_once 'admin/db.php';
 
 $malaysianStates = [
     'Johor', 'Kedah', 'Kelantan', 'Melaka', 'Negeri Sembilan',
